@@ -1,4 +1,5 @@
 mod console;
+mod output;
 mod protocol;
 mod providers;
 mod session;
@@ -9,7 +10,7 @@ use providers::ProviderOptions;
 use serde_json::json;
 use std::{
     error::Error,
-    fs::{self, File},
+    fs::File,
     io::{self, Read, Write},
     path::{Path, PathBuf},
 };
@@ -93,6 +94,7 @@ enum Choice {
 
 #[derive(clap::Args)]
 struct Output {
+    /// Create a new UTF-8 text file.
     #[arg(long)]
     out: Option<PathBuf>,
 }
@@ -124,20 +126,9 @@ fn import(path: &Path, input: &Path) -> Result<String> {
     session::accept(path, &text, None)
 }
 
-fn write_result(out: &Output, text: &str) -> Result<()> {
+fn write_result(session: &Path, out: &Output, text: &str) -> Result<()> {
     match &out.out {
-        Some(path) => {
-            if path.is_file() {
-                let mut header = Vec::new();
-                File::open(path)?.take(16).read_to_end(&mut header)?;
-                if header == b"SQLite format 3\0" {
-                    return Err(
-                        "Choose a text output file separate from any SQLite database.".into(),
-                    );
-                }
-            }
-            fs::write(path, format!("{text}\n"))?;
-        }
+        Some(path) => output::write_new(session, path, text)?,
         None => writeln!(io::stdout().lock(), "{text}")?,
     }
     Ok(())
@@ -272,9 +263,9 @@ fn run(cli: Cli) -> Result<()> {
         Command::Import { file } => import(path, &file)?,
         Command::Run(options) => provider_turn(path, &options, &Interrupt::install()?)?,
         Command::Chat(options) => chat(path, &options)?,
-        Command::Request(out) => return write_result(&out, &session::pending(path)?.1),
-        Command::Export(out) => return write_result(&out, &session::export_prompt(path)?),
-        Command::Brief(out) => return write_result(&out, &session::brief(path)?),
+        Command::Request(out) => return write_result(path, &out, &session::pending(path)?.1),
+        Command::Export(out) => return write_result(path, &out, &session::export_prompt(path)?),
+        Command::Brief(out) => return write_result(path, &out, &session::brief(path)?),
         Command::Show => session::snapshot(path)?
             .1
             .into_iter()
