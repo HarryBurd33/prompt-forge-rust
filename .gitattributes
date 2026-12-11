@@ -1,0 +1,6 @@
+# These checked-in text files are compared to generated or frozen release bytes.
+/skills/prompt-forge/** text=auto eol=lf
+/skills/adaptive-prompt-builder/** text=auto eol=lf
+/portable/*.md text eol=lf
+/portable/*.txt text eol=lf
+/dist/SHA256SUMS text eol=lf

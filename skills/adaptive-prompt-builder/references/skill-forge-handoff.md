@@ -1,0 +1,13 @@
+# Handing a prompt to Skill Forge
+
+Use this route when the user wants a prompt for creating or improving a reusable skill. Do not actually build the target skill unless they separately request execution. Do not route general writing, analysis, or software prompts to Skill Forge automatically.
+
+Produce a self-contained prompt addressed to Skill Forge. Carry across the settled purpose, repeated use, intended users, activation/exclusions, inputs, outputs, material constraints, examples, capability limits, and observable success. Separate the future skill's domain output from how its own files should be delivered or published. Carry publication authorization only when the user actually granted it for that destination; mark undecided delivery choices as unresolved.
+
+When cost-aware routing is settled yes, include the entire [bounded build outline](routing-and-companions.md#bounded-cost-aware-routing) inside the Skill Forge prompt. Include the applicable work from foundation inspection and design through construction, verification, and delivery. Preserve acceptance gates, authorizations and stops across assignments. An Agent Forge handoff uses the same routing contract for its own build scope. Any model or effort routing desired for the resulting skill or agent belongs to that artifact's requirements only if the user requested it there.
+
+Tell Skill Forge to refine material unknowns through focused questions and concrete challenges, investigate facts, inspect suitable foundations and reuse rights, then build and test an independently usable skill. Include only the supporting files its workflow justifies. Require actual validation evidence, separating static checks, model executions, authored examples, and unavailable checks. The recipient should not ask settled questions again or stop at a plan when building is authorized.
+
+Do not turn aspirations into capability claims. For example, a low-resource checkpoint idea may require distinguishing account quota from context space, verifying an observable signal and a supported trigger, and reserving capacity to save before stopping. Ask the relevant decision or label it as an unresolved builder task. This is an example of capability scrutiny, not a requirement that every skill monitor resources.
+
+Keep the handoff proportional. If the user asks for a draft now, carry unresolved consequential decisions explicitly rather than blocking the prompt or guessing their answers. Skill Forge must be installed where the prompt is executed; when it is unavailable, the prompt may describe the desired builder workflow but must not claim Skill Forge ran.

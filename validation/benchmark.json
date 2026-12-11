@@ -1,0 +1,1508 @@
+{
+  "utc_finished": "2026-12-11T06:06:51.414484+00:00",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "architecture": "arm64",
+  "python": "Python 3.15.0",
+  "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13) (Homebrew)",
+  "warmup_pairs": 2,
+  "source_commits": {
+    "skill": "ac63cac5cb2de8fd164e83279f877f59a4a7cf81",
+    "harness": "3b4f127d28010a09b1ca6af18ab74b6a6d5e5c77"
+  },
+  "binary_sha256": {
+    "prompt-forge": "a8984488d23089cdd78b0faac4fb9312773bd7ce5380508ecdb807e4c6a5685d",
+    "prompt-forge-package": "97eb2f268790d46153794efad4ea27770e4add176899befb296d2a3b30a3431a"
+  },
+  "summary": {
+    "startup/python": {
+      "n": 20,
+      "median_ms": 59.9398545,
+      "p95_ms": 62.320625,
+      "median_peak_mib": 26.9140625
+    },
+    "startup/rust": {
+      "n": 20,
+      "median_ms": 4.6536045,
+      "p95_ms": 5.142958,
+      "median_peak_mib": 6.734375
+    },
+    "request/python": {
+      "n": 20,
+      "median_ms": 51.0903335,
+      "p95_ms": 51.676458,
+      "median_peak_mib": 25.5625
+    },
+    "request/rust": {
+      "n": 20,
+      "median_ms": 4.8299795,
+      "p95_ms": 5.154792,
+      "median_peak_mib": 8.0234375
+    },
+    "manual_interview/python": {
+      "n": 20,
+      "median_ms": 358.968915,
+      "p95_ms": 366.36921,
+      "median_peak_mib": 25.703125
+    },
+    "manual_interview/rust": {
+      "n": 20,
+      "median_ms": 32.562602999999996,
+      "p95_ms": 33.566624,
+      "median_peak_mib": 9.0625
+    },
+    "package_check/python": {
+      "n": 20,
+      "median_ms": 40.786041499999996,
+      "p95_ms": 41.651791,
+      "median_peak_mib": 21.9609375
+    },
+    "package_check/rust": {
+      "n": 20,
+      "median_ms": 5.331021,
+      "p95_ms": 5.549708,
+      "median_peak_mib": 4.765625
+    }
+  },
+  "observations": [
+    {
+      "case": "startup",
+      "round": 1,
+      "implementation": "python",
+      "order": 1,
+      "processes": 1,
+      "wall_ms": 60.192458,
+      "peak_rss_bytes": 28213248
+    },
+    {
+      "case": "startup",
+      "round": 1,
+      "implementation": "rust",
+      "order": 2,
+      "processes": 1,
+      "wall_ms": 5.215125,
+      "peak_rss_bytes": 7061504
+    },
+    {
+      "case": "startup",
+      "round": 2,
+      "implementation": "rust",
+      "order": 1,
+      "processes": 1,
+      "wall_ms": 4.081542,
+      "peak_rss_bytes": 7077888
+    },
+    {
+      "case": "startup",
+      "round": 2,
+      "implementation": "python",
+      "order": 2,
+      "processes": 1,
+      "wall_ms": 61.126417,
+      "peak_rss_bytes": 28278784
+    },
+    {
+      "case": "startup",
+      "round": 3,
+      "implementation": "python",
+      "order": 1,
+      "processes": 1,
+      "wall_ms": 62.458125,
+      "peak_rss_bytes": 28213248
+    },
+    {
+      "case": "startup",
+      "round": 3,
+      "implementation": "rust",
+      "order": 2,
+      "processes": 1,
+      "wall_ms": 4.654875,
+      "peak_rss_bytes": 7045120
+    },
+    {
+      "case": "startup",
+      "round": 4,
+      "implementation": "rust",
+      "order": 1,
+      "processes": 1,
+      "wall_ms": 4.169083,
+      "peak_rss_bytes": 7045120
+    },
+    {
+      "case": "startup",
+      "round": 4,
+      "implementation": "python",
+      "order": 2,
+      "processes": 1,
+      "wall_ms": 60.004708,
+      "peak_rss_bytes": 27901952
+    },
+    {
+      "case": "startup",
+      "round": 5,
+      "implementation": "python",
+      "order": 1,
+      "processes": 1,
+      "wall_ms": 59.165375,
+      "peak_rss_bytes": 27967488
+    },
+    {
+      "case": "startup",
+      "round": 5,
+      "implementation": "rust",
+      "order": 2,
+      "processes": 1,
+      "wall_ms": 4.857791,
+      "peak_rss_bytes": 7045120
+    },
+    {
+      "case": "startup",
+      "round": 6,
+      "implementation": "rust",
+      "order": 1,
+      "processes": 1,
+      "wall_ms": 4.181333,
+      "peak_rss_bytes": 7045120
+    },
+    {
+      "case": "startup",
+      "round": 6,
+      "implementation": "python",
+      "order": 2,
+      "processes": 1,
+      "wall_ms": 59.921792,
+      "peak_rss_bytes": 28311552
+    },
+    {
+      "case": "startup",
+      "round": 7,
+      "implementation": "python",
+      "order": 1,
+      "processes": 1,
+      "wall_ms": 62.320625,
+      "peak_rss_bytes": 28229632
+    },
+    {
+      "case": "startup",
+      "round": 7,
+      "implementation": "rust",
+      "order": 2,
+      "processes": 1,
+      "wall_ms": 4.803625,
+      "peak_rss_bytes": 7061504
+    },
+    {
+      "case": "startup",
+      "round": 8,
+      "implementation": "rust",
+      "order": 1,
+      "processes": 1,
+      "wall_ms": 4.08525,
+      "peak_rss_bytes": 7077888
+    },
+    {
+      "case": "startup",
+      "round": 8,
+      "implementation": "python",
+      "order": 2,
+      "processes": 1,
+      "wall_ms": 59.864458,
+      "peak_rss_bytes": 28131328
+    },
+    {
+      "case": "startup",
+      "round": 9,
+      "implementation": "python",
+      "order": 1,
+      "processes": 1,
+      "wall_ms": 59.961416,
+      "peak_rss_bytes": 28327936
+    },
+    {
+      "case": "startup",
+      "round": 9,
+      "implementation": "rust",
+      "order": 2,
+      "processes": 1,
+      "wall_ms": 4.974416,
+      "peak_rss_bytes": 7045120
+    },
+    {
+      "case": "startup",
+      "round": 10,
+      "implementation": "rust",
+      "order": 1,
+      "processes": 1,
+      "wall_ms": 4.102375,
+      "peak_rss_bytes": 7061504
+    },
+    {
+      "case": "startup",
+      "round": 10,
+      "implementation": "python",
+      "order": 2,
+      "processes": 1,
+      "wall_ms": 60.137916,
+      "peak_rss_bytes": 28278784
+    },
+    {
+      "case": "startup",
+      "round": 11,
+      "implementation": "python",
+      "order": 1,
+      "processes": 1,
+      "wall_ms": 59.611375,
+      "peak_rss_bytes": 27869184
+    },
+    {
+      "case": "startup",
+      "round": 11,
+      "implementation": "rust",
+      "order": 2,
+      "processes": 1,
+      "wall_ms": 4.776083,
+      "peak_rss_bytes": 7045120
+    },
+    {
+      "case": "startup",
+      "round": 12,
+      "implementation": "rust",
+      "order": 1,
+      "processes": 1,
+      "wall_ms": 4.043292,
+      "peak_rss_bytes": 7061504
+    },
+    {
+      "case": "startup",
+      "round": 12,
+      "implementation": "python",
+      "order": 2,
+      "processes": 1,
+      "wall_ms": 59.25775,
+      "peak_rss_bytes": 28000256
+    },
+    {
+      "case": "startup",
+      "round": 13,
+      "implementation": "python",
+      "order": 1,
+      "processes": 1,
+      "wall_ms": 59.649667,
+      "peak_rss_bytes": 28229632
+    },
+    {
+      "case": "startup",
+      "round": 13,
+      "implementation": "rust",
+      "order": 2,
+      "processes": 1,
+      "wall_ms": 5.142958,
+      "peak_rss_bytes": 7061504
+    },
+    {
+      "case": "startup",
+      "round": 14,
+      "implementation": "rust",
+      "order": 1,
+      "processes": 1,
+      "wall_ms": 4.295792,
+      "peak_rss_bytes": 7045120
+    },
+    {
+      "case": "startup",
+      "round": 14,
+      "implementation": "python",
+      "order": 2,
+      "processes": 1,
+      "wall_ms": 59.309042,
+      "peak_rss_bytes": 28196864
+    },
+    {
+      "case": "startup",
+      "round": 15,
+      "implementation": "python",
+      "order": 1,
+      "processes": 1,
+      "wall_ms": 60.572709,
+      "peak_rss_bytes": 28082176
+    },
+    {
+      "case": "startup",
+      "round": 15,
+      "implementation": "rust",
+      "order": 2,
+      "processes": 1,
+      "wall_ms": 5.041125,
+      "peak_rss_bytes": 7061504
+    },
+    {
+      "case": "startup",
+      "round": 16,
+      "implementation": "rust",
+      "order": 1,
+      "processes": 1,
+      "wall_ms": 4.636708,
+      "peak_rss_bytes": 7077888
+    },
+    {
+      "case": "startup",
+      "round": 16,
+      "implementation": "python",
+      "order": 2,
+      "processes": 1,
+      "wall_ms": 59.250084,
+      "peak_rss_bytes": 28180480
+    },
+    {
+      "case": "startup",
+      "round": 17,
+      "implementation": "python",
+      "order": 1,
+      "processes": 1,
+      "wall_ms": 59.957917,
+      "peak_rss_bytes": 28295168
+    },
+    {
+      "case": "startup",
+      "round": 17,
+      "implementation": "rust",
+      "order": 2,
+      "processes": 1,
+      "wall_ms": 4.77225,
+      "peak_rss_bytes": 7045120
+    },
+    {
+      "case": "startup",
+      "round": 18,
+      "implementation": "rust",
+      "order": 1,
+      "processes": 1,
+      "wall_ms": 4.8705,
+      "peak_rss_bytes": 7061504
+    },
+    {
+      "case": "startup",
+      "round": 18,
+      "implementation": "python",
+      "order": 2,
+      "processes": 1,
+      "wall_ms": 60.135708,
+      "peak_rss_bytes": 28229632
+    },
+    {
+      "case": "startup",
+      "round": 19,
+      "implementation": "python",
+      "order": 1,
+      "processes": 1,
+      "wall_ms": 59.456,
+      "peak_rss_bytes": 28262400
+    },
+    {
+      "case": "startup",
+      "round": 19,
+      "implementation": "rust",
+      "order": 2,
+      "processes": 1,
+      "wall_ms": 4.652334,
+      "peak_rss_bytes": 7077888
+    },
+    {
+      "case": "startup",
+      "round": 20,
+      "implementation": "rust",
+      "order": 1,
+      "processes": 1,
+      "wall_ms": 4.065458,
+      "peak_rss_bytes": 7061504
+    },
+    {
+      "case": "startup",
+      "round": 20,
+      "implementation": "python",
+      "order": 2,
+      "processes": 1,
+      "wall_ms": 59.779875,
+      "peak_rss_bytes": 28246016
+    },
+    {
+      "case": "request",
+      "round": 1,
+      "implementation": "python",
+      "order": 1,
+      "processes": 1,
+      "wall_ms": 51.026625,
+      "peak_rss_bytes": 26820608
+    },
+    {
+      "case": "request",
+      "round": 1,
+      "implementation": "rust",
+      "order": 2,
+      "processes": 1,
+      "wall_ms": 5.154792,
+      "peak_rss_bytes": 8421376
+    },
+    {
+      "case": "request",
+      "round": 2,
+      "implementation": "rust",
+      "order": 1,
+      "processes": 1,
+      "wall_ms": 4.105333,
+      "peak_rss_bytes": 8437760
+    },
+    {
+      "case": "request",
+      "round": 2,
+      "implementation": "python",
+      "order": 2,
+      "processes": 1,
+      "wall_ms": 50.68375,
+      "peak_rss_bytes": 26804224
+    },
+    {
+      "case": "request",
+      "round": 3,
+      "implementation": "python",
+      "order": 1,
+      "processes": 1,
+      "wall_ms": 51.295459,
+      "peak_rss_bytes": 26853376
+    },
+    {
+      "case": "request",
+      "round": 3,
+      "implementation": "rust",
+      "order": 2,
+      "processes": 1,
+      "wall_ms": 4.927167,
+      "peak_rss_bytes": 8404992
+    },
+    {
+      "case": "request",
+      "round": 4,
+      "implementation": "rust",
+      "order": 1,
+      "processes": 1,
+      "wall_ms": 4.732792,
+      "peak_rss_bytes": 8421376
+    },
+    {
+      "case": "request",
+      "round": 4,
+      "implementation": "python",
+      "order": 2,
+      "processes": 1,
+      "wall_ms": 50.579875,
+      "peak_rss_bytes": 26492928
+    },
+    {
+      "case": "request",
+      "round": 5,
+      "implementation": "python",
+      "order": 1,
+      "processes": 1,
+      "wall_ms": 51.482792,
+      "peak_rss_bytes": 26525696
+    },
+    {
+      "case": "request",
+      "round": 5,
+      "implementation": "rust",
+      "order": 2,
+      "processes": 1,
+      "wall_ms": 5.111166,
+      "peak_rss_bytes": 8388608
+    },
+    {
+      "case": "request",
+      "round": 6,
+      "implementation": "rust",
+      "order": 1,
+      "processes": 1,
+      "wall_ms": 4.534208,
+      "peak_rss_bytes": 8404992
+    },
+    {
+      "case": "request",
+      "round": 6,
+      "implementation": "python",
+      "order": 2,
+      "processes": 1,
+      "wall_ms": 50.46025,
+      "peak_rss_bytes": 26902528
+    },
+    {
+      "case": "request",
+      "round": 7,
+      "implementation": "python",
+      "order": 1,
+      "processes": 1,
+      "wall_ms": 50.970334,
+      "peak_rss_bytes": 26853376
+    },
+    {
+      "case": "request",
+      "round": 7,
+      "implementation": "rust",
+      "order": 2,
+      "processes": 1,
+      "wall_ms": 5.101583,
+      "peak_rss_bytes": 8421376
+    },
+    {
+      "case": "request",
+      "round": 8,
+      "implementation": "rust",
+      "order": 1,
+      "processes": 1,
+      "wall_ms": 4.266291,
+      "peak_rss_bytes": 8437760
+    },
+    {
+      "case": "request",
+      "round": 8,
+      "implementation": "python",
+      "order": 2,
+      "processes": 1,
+      "wall_ms": 50.605125,
+      "peak_rss_bytes": 26804224
+    },
+    {
+      "case": "request",
+      "round": 9,
+      "implementation": "python",
+      "order": 1,
+      "processes": 1,
+      "wall_ms": 50.940084,
+      "peak_rss_bytes": 26509312
+    },
+    {
+      "case": "request",
+      "round": 9,
+      "implementation": "rust",
+      "order": 2,
+      "processes": 1,
+      "wall_ms": 4.935042,
+      "peak_rss_bytes": 8421376
+    },
+    {
+      "case": "request",
+      "round": 10,
+      "implementation": "rust",
+      "order": 1,
+      "processes": 1,
+      "wall_ms": 4.344375,
+      "peak_rss_bytes": 8404992
+    },
+    {
+      "case": "request",
+      "round": 10,
+      "implementation": "python",
+      "order": 2,
+      "processes": 1,
+      "wall_ms": 50.199958,
+      "peak_rss_bytes": 26542080
+    },
+    {
+      "case": "request",
+      "round": 11,
+      "implementation": "python",
+      "order": 1,
+      "processes": 1,
+      "wall_ms": 51.430041,
+      "peak_rss_bytes": 26902528
+    },
+    {
+      "case": "request",
+      "round": 11,
+      "implementation": "rust",
+      "order": 2,
+      "processes": 1,
+      "wall_ms": 5.11325,
+      "peak_rss_bytes": 8388608
+    },
+    {
+      "case": "request",
+      "round": 12,
+      "implementation": "rust",
+      "order": 1,
+      "processes": 1,
+      "wall_ms": 4.246542,
+      "peak_rss_bytes": 8421376
+    },
+    {
+      "case": "request",
+      "round": 12,
+      "implementation": "python",
+      "order": 2,
+      "processes": 1,
+      "wall_ms": 51.49875,
+      "peak_rss_bytes": 26853376
+    },
+    {
+      "case": "request",
+      "round": 13,
+      "implementation": "python",
+      "order": 1,
+      "processes": 1,
+      "wall_ms": 51.469334,
+      "peak_rss_bytes": 26771456
+    },
+    {
+      "case": "request",
+      "round": 13,
+      "implementation": "rust",
+      "order": 2,
+      "processes": 1,
+      "wall_ms": 5.2545,
+      "peak_rss_bytes": 8388608
+    },
+    {
+      "case": "request",
+      "round": 14,
+      "implementation": "rust",
+      "order": 1,
+      "processes": 1,
+      "wall_ms": 4.527917,
+      "peak_rss_bytes": 8404992
+    },
+    {
+      "case": "request",
+      "round": 14,
+      "implementation": "python",
+      "order": 2,
+      "processes": 1,
+      "wall_ms": 51.154042,
+      "peak_rss_bytes": 26804224
+    },
+    {
+      "case": "request",
+      "round": 15,
+      "implementation": "python",
+      "order": 1,
+      "processes": 1,
+      "wall_ms": 51.402208,
+      "peak_rss_bytes": 26804224
+    },
+    {
+      "case": "request",
+      "round": 15,
+      "implementation": "rust",
+      "order": 2,
+      "processes": 1,
+      "wall_ms": 5.112333,
+      "peak_rss_bytes": 8421376
+    },
+    {
+      "case": "request",
+      "round": 16,
+      "implementation": "rust",
+      "order": 1,
+      "processes": 1,
+      "wall_ms": 4.468375,
+      "peak_rss_bytes": 8421376
+    },
+    {
+      "case": "request",
+      "round": 16,
+      "implementation": "python",
+      "order": 2,
+      "processes": 1,
+      "wall_ms": 50.379333,
+      "peak_rss_bytes": 26607616
+    },
+    {
+      "case": "request",
+      "round": 17,
+      "implementation": "python",
+      "order": 1,
+      "processes": 1,
+      "wall_ms": 51.676458,
+      "peak_rss_bytes": 26787840
+    },
+    {
+      "case": "request",
+      "round": 17,
+      "implementation": "rust",
+      "order": 2,
+      "processes": 1,
+      "wall_ms": 5.037292,
+      "peak_rss_bytes": 8404992
+    },
+    {
+      "case": "request",
+      "round": 18,
+      "implementation": "rust",
+      "order": 1,
+      "processes": 1,
+      "wall_ms": 4.474542,
+      "peak_rss_bytes": 8388608
+    },
+    {
+      "case": "request",
+      "round": 18,
+      "implementation": "python",
+      "order": 2,
+      "processes": 1,
+      "wall_ms": 51.8035,
+      "peak_rss_bytes": 26804224
+    },
+    {
+      "case": "request",
+      "round": 19,
+      "implementation": "python",
+      "order": 1,
+      "processes": 1,
+      "wall_ms": 51.283125,
+      "peak_rss_bytes": 26525696
+    },
+    {
+      "case": "request",
+      "round": 19,
+      "implementation": "rust",
+      "order": 2,
+      "processes": 1,
+      "wall_ms": 5.146209,
+      "peak_rss_bytes": 8437760
+    },
+    {
+      "case": "request",
+      "round": 20,
+      "implementation": "rust",
+      "order": 1,
+      "processes": 1,
+      "wall_ms": 4.385334,
+      "peak_rss_bytes": 8404992
+    },
+    {
+      "case": "request",
+      "round": 20,
+      "implementation": "python",
+      "order": 2,
+      "processes": 1,
+      "wall_ms": 50.379208,
+      "peak_rss_bytes": 26771456
+    },
+    {
+      "case": "manual_interview",
+      "round": 1,
+      "implementation": "python",
+      "order": 1,
+      "processes": 7,
+      "wall_ms": 358.961749,
+      "peak_rss_bytes": 26951680
+    },
+    {
+      "case": "manual_interview",
+      "round": 1,
+      "implementation": "rust",
+      "order": 2,
+      "processes": 7,
+      "wall_ms": 33.124584,
+      "peak_rss_bytes": 9502720
+    },
+    {
+      "case": "manual_interview",
+      "round": 2,
+      "implementation": "rust",
+      "order": 1,
+      "processes": 7,
+      "wall_ms": 31.999751,
+      "peak_rss_bytes": 9502720
+    },
+    {
+      "case": "manual_interview",
+      "round": 2,
+      "implementation": "python",
+      "order": 2,
+      "processes": 7,
+      "wall_ms": 363.662791,
+      "peak_rss_bytes": 26951680
+    },
+    {
+      "case": "manual_interview",
+      "round": 3,
+      "implementation": "python",
+      "order": 1,
+      "processes": 7,
+      "wall_ms": 357.171041,
+      "peak_rss_bytes": 26935296
+    },
+    {
+      "case": "manual_interview",
+      "round": 3,
+      "implementation": "rust",
+      "order": 2,
+      "processes": 7,
+      "wall_ms": 32.040667,
+      "peak_rss_bytes": 9502720
+    },
+    {
+      "case": "manual_interview",
+      "round": 4,
+      "implementation": "rust",
+      "order": 1,
+      "processes": 7,
+      "wall_ms": 31.096373999999997,
+      "peak_rss_bytes": 9502720
+    },
+    {
+      "case": "manual_interview",
+      "round": 4,
+      "implementation": "python",
+      "order": 2,
+      "processes": 7,
+      "wall_ms": 356.235376,
+      "peak_rss_bytes": 27000832
+    },
+    {
+      "case": "manual_interview",
+      "round": 5,
+      "implementation": "python",
+      "order": 1,
+      "processes": 7,
+      "wall_ms": 357.164959,
+      "peak_rss_bytes": 26935296
+    },
+    {
+      "case": "manual_interview",
+      "round": 5,
+      "implementation": "rust",
+      "order": 2,
+      "processes": 7,
+      "wall_ms": 32.598791,
+      "peak_rss_bytes": 9486336
+    },
+    {
+      "case": "manual_interview",
+      "round": 6,
+      "implementation": "rust",
+      "order": 1,
+      "processes": 7,
+      "wall_ms": 30.933958999999998,
+      "peak_rss_bytes": 9502720
+    },
+    {
+      "case": "manual_interview",
+      "round": 6,
+      "implementation": "python",
+      "order": 2,
+      "processes": 7,
+      "wall_ms": 356.340042,
+      "peak_rss_bytes": 26951680
+    },
+    {
+      "case": "manual_interview",
+      "round": 7,
+      "implementation": "python",
+      "order": 1,
+      "processes": 7,
+      "wall_ms": 417.520832,
+      "peak_rss_bytes": 27115520
+    },
+    {
+      "case": "manual_interview",
+      "round": 7,
+      "implementation": "rust",
+      "order": 2,
+      "processes": 7,
+      "wall_ms": 34.088249,
+      "peak_rss_bytes": 9519104
+    },
+    {
+      "case": "manual_interview",
+      "round": 8,
+      "implementation": "rust",
+      "order": 1,
+      "processes": 7,
+      "wall_ms": 32.526415,
+      "peak_rss_bytes": 9519104
+    },
+    {
+      "case": "manual_interview",
+      "round": 8,
+      "implementation": "python",
+      "order": 2,
+      "processes": 7,
+      "wall_ms": 366.36921,
+      "peak_rss_bytes": 26951680
+    },
+    {
+      "case": "manual_interview",
+      "round": 9,
+      "implementation": "python",
+      "order": 1,
+      "processes": 7,
+      "wall_ms": 363.047333,
+      "peak_rss_bytes": 26968064
+    },
+    {
+      "case": "manual_interview",
+      "round": 9,
+      "implementation": "rust",
+      "order": 2,
+      "processes": 7,
+      "wall_ms": 32.978584,
+      "peak_rss_bytes": 9502720
+    },
+    {
+      "case": "manual_interview",
+      "round": 10,
+      "implementation": "rust",
+      "order": 1,
+      "processes": 7,
+      "wall_ms": 31.065457000000002,
+      "peak_rss_bytes": 9502720
+    },
+    {
+      "case": "manual_interview",
+      "round": 10,
+      "implementation": "python",
+      "order": 2,
+      "processes": 7,
+      "wall_ms": 359.661,
+      "peak_rss_bytes": 26902528
+    },
+    {
+      "case": "manual_interview",
+      "round": 11,
+      "implementation": "python",
+      "order": 1,
+      "processes": 7,
+      "wall_ms": 358.922999,
+      "peak_rss_bytes": 26951680
+    },
+    {
+      "case": "manual_interview",
+      "round": 11,
+      "implementation": "rust",
+      "order": 2,
+      "processes": 7,
+      "wall_ms": 32.620458,
+      "peak_rss_bytes": 9502720
+    },
+    {
+      "case": "manual_interview",
+      "round": 12,
+      "implementation": "rust",
+      "order": 1,
+      "processes": 7,
+      "wall_ms": 31.496834,
+      "peak_rss_bytes": 9502720
+    },
+    {
+      "case": "manual_interview",
+      "round": 12,
+      "implementation": "python",
+      "order": 2,
+      "processes": 7,
+      "wall_ms": 356.642624,
+      "peak_rss_bytes": 26968064
+    },
+    {
+      "case": "manual_interview",
+      "round": 13,
+      "implementation": "python",
+      "order": 1,
+      "processes": 7,
+      "wall_ms": 358.675958,
+      "peak_rss_bytes": 26984448
+    },
+    {
+      "case": "manual_interview",
+      "round": 13,
+      "implementation": "rust",
+      "order": 2,
+      "processes": 7,
+      "wall_ms": 32.667,
+      "peak_rss_bytes": 9502720
+    },
+    {
+      "case": "manual_interview",
+      "round": 14,
+      "implementation": "rust",
+      "order": 1,
+      "processes": 7,
+      "wall_ms": 30.842957,
+      "peak_rss_bytes": 9502720
+    },
+    {
+      "case": "manual_interview",
+      "round": 14,
+      "implementation": "python",
+      "order": 2,
+      "processes": 7,
+      "wall_ms": 358.43037400000003,
+      "peak_rss_bytes": 27033600
+    },
+    {
+      "case": "manual_interview",
+      "round": 15,
+      "implementation": "python",
+      "order": 1,
+      "processes": 7,
+      "wall_ms": 363.866875,
+      "peak_rss_bytes": 26935296
+    },
+    {
+      "case": "manual_interview",
+      "round": 15,
+      "implementation": "rust",
+      "order": 2,
+      "processes": 7,
+      "wall_ms": 33.566624,
+      "peak_rss_bytes": 9519104
+    },
+    {
+      "case": "manual_interview",
+      "round": 16,
+      "implementation": "rust",
+      "order": 1,
+      "processes": 7,
+      "wall_ms": 32.979249,
+      "peak_rss_bytes": 9502720
+    },
+    {
+      "case": "manual_interview",
+      "round": 16,
+      "implementation": "python",
+      "order": 2,
+      "processes": 7,
+      "wall_ms": 362.219166,
+      "peak_rss_bytes": 26951680
+    },
+    {
+      "case": "manual_interview",
+      "round": 17,
+      "implementation": "python",
+      "order": 1,
+      "processes": 7,
+      "wall_ms": 363.106502,
+      "peak_rss_bytes": 26918912
+    },
+    {
+      "case": "manual_interview",
+      "round": 17,
+      "implementation": "rust",
+      "order": 2,
+      "processes": 7,
+      "wall_ms": 32.766001,
+      "peak_rss_bytes": 9519104
+    },
+    {
+      "case": "manual_interview",
+      "round": 18,
+      "implementation": "rust",
+      "order": 1,
+      "processes": 7,
+      "wall_ms": 31.28521,
+      "peak_rss_bytes": 9502720
+    },
+    {
+      "case": "manual_interview",
+      "round": 18,
+      "implementation": "python",
+      "order": 2,
+      "processes": 7,
+      "wall_ms": 358.97608099999997,
+      "peak_rss_bytes": 26918912
+    },
+    {
+      "case": "manual_interview",
+      "round": 19,
+      "implementation": "python",
+      "order": 1,
+      "processes": 7,
+      "wall_ms": 360.4425,
+      "peak_rss_bytes": 26918912
+    },
+    {
+      "case": "manual_interview",
+      "round": 19,
+      "implementation": "rust",
+      "order": 2,
+      "processes": 7,
+      "wall_ms": 33.205501999999996,
+      "peak_rss_bytes": 9519104
+    },
+    {
+      "case": "manual_interview",
+      "round": 20,
+      "implementation": "rust",
+      "order": 1,
+      "processes": 7,
+      "wall_ms": 31.583376,
+      "peak_rss_bytes": 9502720
+    },
+    {
+      "case": "manual_interview",
+      "round": 20,
+      "implementation": "python",
+      "order": 2,
+      "processes": 7,
+      "wall_ms": 358.908167,
+      "peak_rss_bytes": 27033600
+    },
+    {
+      "case": "package_check",
+      "round": 1,
+      "implementation": "python",
+      "order": 1,
+      "processes": 1,
+      "wall_ms": 41.073083,
+      "peak_rss_bytes": 23150592
+    },
+    {
+      "case": "package_check",
+      "round": 1,
+      "implementation": "rust",
+      "order": 2,
+      "processes": 1,
+      "wall_ms": 5.370167,
+      "peak_rss_bytes": 4947968
+    },
+    {
+      "case": "package_check",
+      "round": 2,
+      "implementation": "rust",
+      "order": 1,
+      "processes": 1,
+      "wall_ms": 4.954417,
+      "peak_rss_bytes": 4947968
+    },
+    {
+      "case": "package_check",
+      "round": 2,
+      "implementation": "python",
+      "order": 2,
+      "processes": 1,
+      "wall_ms": 40.849458,
+      "peak_rss_bytes": 23117824
+    },
+    {
+      "case": "package_check",
+      "round": 3,
+      "implementation": "python",
+      "order": 1,
+      "processes": 1,
+      "wall_ms": 40.27375,
+      "peak_rss_bytes": 22839296
+    },
+    {
+      "case": "package_check",
+      "round": 3,
+      "implementation": "rust",
+      "order": 2,
+      "processes": 1,
+      "wall_ms": 5.357375,
+      "peak_rss_bytes": 4964352
+    },
+    {
+      "case": "package_check",
+      "round": 4,
+      "implementation": "rust",
+      "order": 1,
+      "processes": 1,
+      "wall_ms": 4.903125,
+      "peak_rss_bytes": 4964352
+    },
+    {
+      "case": "package_check",
+      "round": 4,
+      "implementation": "python",
+      "order": 2,
+      "processes": 1,
+      "wall_ms": 40.278166,
+      "peak_rss_bytes": 23166976
+    },
+    {
+      "case": "package_check",
+      "round": 5,
+      "implementation": "python",
+      "order": 1,
+      "processes": 1,
+      "wall_ms": 40.487708,
+      "peak_rss_bytes": 23150592
+    },
+    {
+      "case": "package_check",
+      "round": 5,
+      "implementation": "rust",
+      "order": 2,
+      "processes": 1,
+      "wall_ms": 5.482916,
+      "peak_rss_bytes": 4947968
+    },
+    {
+      "case": "package_check",
+      "round": 6,
+      "implementation": "rust",
+      "order": 1,
+      "processes": 1,
+      "wall_ms": 4.736375,
+      "peak_rss_bytes": 4997120
+    },
+    {
+      "case": "package_check",
+      "round": 6,
+      "implementation": "python",
+      "order": 2,
+      "processes": 1,
+      "wall_ms": 40.171125,
+      "peak_rss_bytes": 22806528
+    },
+    {
+      "case": "package_check",
+      "round": 7,
+      "implementation": "python",
+      "order": 1,
+      "processes": 1,
+      "wall_ms": 40.722625,
+      "peak_rss_bytes": 23035904
+    },
+    {
+      "case": "package_check",
+      "round": 7,
+      "implementation": "rust",
+      "order": 2,
+      "processes": 1,
+      "wall_ms": 5.495583,
+      "peak_rss_bytes": 4997120
+    },
+    {
+      "case": "package_check",
+      "round": 8,
+      "implementation": "rust",
+      "order": 1,
+      "processes": 1,
+      "wall_ms": 5.075584,
+      "peak_rss_bytes": 4980736
+    },
+    {
+      "case": "package_check",
+      "round": 8,
+      "implementation": "python",
+      "order": 2,
+      "processes": 1,
+      "wall_ms": 40.237917,
+      "peak_rss_bytes": 23019520
+    },
+    {
+      "case": "package_check",
+      "round": 9,
+      "implementation": "python",
+      "order": 1,
+      "processes": 1,
+      "wall_ms": 40.909708,
+      "peak_rss_bytes": 23117824
+    },
+    {
+      "case": "package_check",
+      "round": 9,
+      "implementation": "rust",
+      "order": 2,
+      "processes": 1,
+      "wall_ms": 5.582542,
+      "peak_rss_bytes": 4980736
+    },
+    {
+      "case": "package_check",
+      "round": 10,
+      "implementation": "rust",
+      "order": 1,
+      "processes": 1,
+      "wall_ms": 5.00375,
+      "peak_rss_bytes": 4947968
+    },
+    {
+      "case": "package_check",
+      "round": 10,
+      "implementation": "python",
+      "order": 2,
+      "processes": 1,
+      "wall_ms": 40.101333,
+      "peak_rss_bytes": 23183360
+    },
+    {
+      "case": "package_check",
+      "round": 11,
+      "implementation": "python",
+      "order": 1,
+      "processes": 1,
+      "wall_ms": 40.316458,
+      "peak_rss_bytes": 22953984
+    },
+    {
+      "case": "package_check",
+      "round": 11,
+      "implementation": "rust",
+      "order": 2,
+      "processes": 1,
+      "wall_ms": 5.435208,
+      "peak_rss_bytes": 5013504
+    },
+    {
+      "case": "package_check",
+      "round": 12,
+      "implementation": "rust",
+      "order": 1,
+      "processes": 1,
+      "wall_ms": 4.927459,
+      "peak_rss_bytes": 5013504
+    },
+    {
+      "case": "package_check",
+      "round": 12,
+      "implementation": "python",
+      "order": 2,
+      "processes": 1,
+      "wall_ms": 40.581167,
+      "peak_rss_bytes": 23052288
+    },
+    {
+      "case": "package_check",
+      "round": 13,
+      "implementation": "python",
+      "order": 1,
+      "processes": 1,
+      "wall_ms": 41.651791,
+      "peak_rss_bytes": 23019520
+    },
+    {
+      "case": "package_check",
+      "round": 13,
+      "implementation": "rust",
+      "order": 2,
+      "processes": 1,
+      "wall_ms": 5.549708,
+      "peak_rss_bytes": 4997120
+    },
+    {
+      "case": "package_check",
+      "round": 14,
+      "implementation": "rust",
+      "order": 1,
+      "processes": 1,
+      "wall_ms": 5.304667,
+      "peak_rss_bytes": 4997120
+    },
+    {
+      "case": "package_check",
+      "round": 14,
+      "implementation": "python",
+      "order": 2,
+      "processes": 1,
+      "wall_ms": 41.141,
+      "peak_rss_bytes": 23003136
+    },
+    {
+      "case": "package_check",
+      "round": 15,
+      "implementation": "python",
+      "order": 1,
+      "processes": 1,
+      "wall_ms": 41.872,
+      "peak_rss_bytes": 22986752
+    },
+    {
+      "case": "package_check",
+      "round": 15,
+      "implementation": "rust",
+      "order": 2,
+      "processes": 1,
+      "wall_ms": 5.5045,
+      "peak_rss_bytes": 5013504
+    },
+    {
+      "case": "package_check",
+      "round": 16,
+      "implementation": "rust",
+      "order": 1,
+      "processes": 1,
+      "wall_ms": 4.879292,
+      "peak_rss_bytes": 4997120
+    },
+    {
+      "case": "package_check",
+      "round": 16,
+      "implementation": "python",
+      "order": 2,
+      "processes": 1,
+      "wall_ms": 40.954292,
+      "peak_rss_bytes": 23019520
+    },
+    {
+      "case": "package_check",
+      "round": 17,
+      "implementation": "python",
+      "order": 1,
+      "processes": 1,
+      "wall_ms": 40.861083,
+      "peak_rss_bytes": 23134208
+    },
+    {
+      "case": "package_check",
+      "round": 17,
+      "implementation": "rust",
+      "order": 2,
+      "processes": 1,
+      "wall_ms": 5.459375,
+      "peak_rss_bytes": 4997120
+    },
+    {
+      "case": "package_check",
+      "round": 18,
+      "implementation": "rust",
+      "order": 1,
+      "processes": 1,
+      "wall_ms": 4.9845,
+      "peak_rss_bytes": 4997120
+    },
+    {
+      "case": "package_check",
+      "round": 18,
+      "implementation": "python",
+      "order": 2,
+      "processes": 1,
+      "wall_ms": 41.284583,
+      "peak_rss_bytes": 22659072
+    },
+    {
+      "case": "package_check",
+      "round": 19,
+      "implementation": "python",
+      "order": 1,
+      "processes": 1,
+      "wall_ms": 41.25775,
+      "peak_rss_bytes": 22593536
+    },
+    {
+      "case": "package_check",
+      "round": 19,
+      "implementation": "rust",
+      "order": 2,
+      "processes": 1,
+      "wall_ms": 5.543291,
+      "peak_rss_bytes": 5013504
+    },
+    {
+      "case": "package_check",
+      "round": 20,
+      "implementation": "rust",
+      "order": 1,
+      "processes": 1,
+      "wall_ms": 5.042125,
+      "peak_rss_bytes": 4980736
+    },
+    {
+      "case": "package_check",
+      "round": 20,
+      "implementation": "python",
+      "order": 2,
+      "processes": 1,
+      "wall_ms": 40.598125,
+      "peak_rss_bytes": 23117824
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+[package]
+name = "prompt-forge"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Rust command-line harness and distribution tools for Prompt Forge"
+default-run = "prompt-forge"
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+rusqlite = { version = "0.37", features = ["bundled"] }
+uuid = { version = "1", features = ["v4"] }
+regex = "1"
+sha2 = "0.10"
+flate2 = { version = "1", default-features = false, features = ["zlib"] }
+crc32fast = "1"
+tempfile = "3"
+url = "2"
+ureq = { version = "3", features = ["json"] }
+libc = "0.2"
+zip = { version = "4", default-features = false, features = ["deflate-flate2-zlib"] }
+base64 = "0.22"
+ctrlc = "3"
