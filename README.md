@@ -24,11 +24,11 @@ Use `status` to inspect the phase, `request` to recover a pending model turn, an
 
 ## Use the Rust-backed skill in Codex
 
-To register the CLI and the separate `prompt-forge-rust` skill for your account, run the following from this checkout. Cargo's binary directory must be on your PATH. The installer accepts `--root DIR` to choose a different skills directory.
+To register the CLI and the separate `prompt-forge-rust` skill for your account, run the following from this checkout. The skill can find the executable in Cargo's user bin directory even when that directory is missing from PATH. The installer accepts `--root DIR` to choose a different skills directory.
 
 ```sh
 cargo install --path . --locked
-prompt-forge-install --rust-skill
+"${CARGO_INSTALL_ROOT:-${CARGO_HOME:-$HOME/.cargo}}/bin/prompt-forge-install" --rust-skill
 ```
 
 In a new Codex chat, type `$prompt-forge-rust` followed by your idea. The skill drives the native CLI, imports the current model's reply and shows the rendered review. `prompt-forge guide` prints the complete embedded skill instructions and references. [Skill entry point](skills/prompt-forge-rust/SKILL.md)

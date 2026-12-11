@@ -6,7 +6,7 @@ license: MIT
 
 # Prompt Forge with a Rust session
 
-Use the native `prompt-forge` executable on PATH, or `target/release/prompt-forge` in the Rust checkout. Run `prompt-forge guide` once to load the complete Prompt Forge instructions and references. If the command is unavailable, explain that the local Rust binary is required and give the build command from the checkout, `cargo build --release --locked`.
+Locate the native CLI before opening a session. Try `${CARGO_INSTALL_ROOT:-${CARGO_HOME:-$HOME/.cargo}}/bin/prompt-forge`, then `prompt-forge` on PATH, then `target/release/prompt-forge` when working in the Rust checkout. Run the candidate with `guide`. A successful exit and the complete Prompt Forge instructions identify the Rust CLI. Use those instructions and the same resolved executable for every command below. If none succeeds, give the installation command from the Rust checkout, `cargo install --path . --locked`.
 
 For an interview, use a private session file in the user's working area. Pick a fresh path for a new idea. Reuse a session only when the user identifies it or it belongs to this interview. Show the path so the user can resume. Invoke subprocesses with separate arguments and pass replies via stdin or a temporary UTF-8 file.
 
