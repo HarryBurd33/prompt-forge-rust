@@ -38,7 +38,9 @@ pub(crate) fn sha256(bytes: &[u8]) -> String {
     format!("{:x}", Sha256::digest(bytes))
 }
 
-// Lock the directory itself so no persistent lock file is needed.
+#[cfg(windows)]
+const DIRECTORY_LOCK_FILE: &str = ".prompt-forge-directory.lock";
+
 pub(crate) fn lock_directory(path: &Path) -> io::Result<File> {
     #[cfg(unix)]
     {
@@ -55,16 +57,51 @@ pub(crate) fn lock_directory(path: &Path) -> io::Result<File> {
     {
         use std::os::windows::fs::OpenOptionsExt;
 
-        // Open a directory handle, denying other opens that request write access.
-        const FILE_FLAG_BACKUP_SEMANTICS: u32 = 0x0200_0000;
-        const FILE_SHARE_READ: u32 = 0x1;
-        const FILE_SHARE_DELETE: u32 = 0x4;
-        const FILE_ADD_FILE: u32 = 0x2;
-        let directory = fs::OpenOptions::new()
-            .access_mode(FILE_ADD_FILE)
-            .share_mode(FILE_SHARE_READ | FILE_SHARE_DELETE)
-            .custom_flags(FILE_FLAG_BACKUP_SEMANTICS)
-            .open(path)?;
-        Ok(directory)
+        // Denying write sharing on the directory also blocks atomic renames into it.
+        // Keep the exclusive handle on a separate file that Windows removes on close.
+        const FILE_FLAG_DELETE_ON_CLOSE: u32 = 0x0400_0000;
+        const FILE_FLAG_OPEN_REPARSE_POINT: u32 = 0x0020_0000;
+        fs::OpenOptions::new()
+            .write(true)
+            .create_new(true)
+            .share_mode(0)
+            .custom_flags(FILE_FLAG_DELETE_ON_CLOSE | FILE_FLAG_OPEN_REPARSE_POINT)
+            .open(path.join(DIRECTORY_LOCK_FILE))
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::io::Write;
+
+    #[test]
+    fn directory_lock_excludes_contenders_and_allows_atomic_file_replacement() -> Result<()> {
+        let directory = tempfile::tempdir()?;
+        let lock = lock_directory(directory.path())?;
+        assert!(lock_directory(directory.path()).is_err());
+        let target = directory.path().join("receipt.json");
+        for bytes in [b"pending".as_slice(), b"complete".as_slice()] {
+            let mut temporary = tempfile::NamedTempFile::new_in(directory.path())?;
+            temporary.write_all(bytes)?;
+            temporary.as_file().sync_all()?;
+            temporary.persist(&target)?;
+            assert_eq!(fs::read(&target)?, bytes);
+        }
+        drop(lock);
+        drop(lock_directory(directory.path())?);
+        assert_eq!(fs::read_dir(directory.path())?.count(), 1);
+        Ok(())
+    }
+
+    #[cfg(windows)]
+    #[test]
+    fn directory_lock_preserves_an_existing_path() -> Result<()> {
+        let directory = tempfile::tempdir()?;
+        let path = directory.path().join(DIRECTORY_LOCK_FILE);
+        fs::write(&path, b"foreign lock data")?;
+        assert!(lock_directory(directory.path()).is_err());
+        assert_eq!(fs::read(path)?, b"foreign lock data");
+        Ok(())
     }
 }
