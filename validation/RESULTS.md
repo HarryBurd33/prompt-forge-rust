@@ -1,5 +1,7 @@
 # Prompt Forge Rust validation
 
+The measurements below describe the original 0.1.0 comparison. The benchmark now checks each CLI against its own source version and records both versions in new reports. Use a fresh output filename for each run.
+
 Tested on an arm64 Mac running macOS 27.2.1 with Python 3.15.0 and Rust 1.99.1. The skill baseline was v0.6.0 and the Python harness was v0.1.0. The installed canonical skill matched the pinned skill checkout byte for byte. All five harness modules matched the pinned harness checkout, local wheel and installed Python package.
 
 ## Compatibility

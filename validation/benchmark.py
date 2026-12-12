@@ -5,6 +5,7 @@ import json
 import math
 import os
 import platform
+import re
 import statistics
 import subprocess
 import sys
@@ -42,6 +43,17 @@ def request_id(text):
     return json.loads(text.rsplit("Request JSON\n", 1)[1])["request_id"]
 
 
+def release_version(manifest, table):
+    """Read the literal version in this project's package or project table."""
+    section = manifest.read_text(encoding="utf-8").split("[" + table + "]", 1)
+    if len(section) == 2:
+        body = re.split(r"(?m)^\s*\[", section[1], maxsplit=1)[0]
+        versions = re.findall(r'(?m)^version[ \t]*=[ \t]*"([^"]+)"[ \t]*$', body)
+        if len(versions) == 1:
+            return versions[0]
+    raise ValueError(f"Expected one literal version in [{table}] in {manifest}")
+
+
 def main():
     if not __debug__:
         raise SystemExit("Run without Python -O so every timed command and parity check executes.")
@@ -59,6 +71,10 @@ def main():
     skill = args.skill_source.resolve()
     harness = args.harness_source.resolve()
     py = args.python
+    if os.path.lexists(args.out):
+        parser.error("Choose a new benchmark output path.")
+    releases = {"rust": release_version(ROOT / "Cargo.toml", "package"),
+                "python": release_version(harness / "pyproject.toml", "project")}
     rust = bin_dir / "prompt-forge"
     env = {**os.environ, "PYTHONUTF8": "1"}
     rows = []
@@ -79,7 +95,9 @@ def main():
                         def cli(session, *cmd, stdin=""):
                             return invoke([*prefix, "--session", session, *cmd], stdin)
                         if case == "startup":
-                            assert "0.1.0" in invoke([*prefix, "--version"])
+                            actual = invoke([*prefix, "--version"]).strip()
+                            expected_version = ("prompt-forge " if participant == "rust" else "") + releases[participant]
+                            assert actual == expected_version, (participant, actual, expected_version)
                         elif case == "request":
                             assert cli(pending, "request") == expected
                         elif case == "manual_interview":
@@ -121,8 +139,9 @@ def main():
             "architecture": platform.machine(), "python": version([py,"--version"]),
             "rustc": version(["rustc","--version"]), "warmup_pairs": 2, "source_commits": {"skill": git_head(skill), "harness": git_head(harness)},
             "binary_sha256": {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in (rust, bin_dir/"prompt-forge-package")},
-            "summary": summary, "observations": rows}
-    args.out.write_text(json.dumps(data, indent=2) + "\n")
+            "cli_versions": releases, "summary": summary, "observations": rows}
+    with args.out.open("x", encoding="utf-8") as report:
+        report.write(json.dumps(data, indent=2) + "\n")
     print(json.dumps(summary, indent=2))
 
 
