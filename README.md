@@ -22,6 +22,8 @@ Give the printed request to a model and save its JSON reply as `reply.json`. Imp
 
 Use `status` to inspect the phase, `request` to recover a pending model turn, and `brief` to export the conversation and decisions. The single `export` command writes the accepted standalone prompt. The model receiving that prompt can then produce the requested artifact.
 
+For `request`, `brief`, and `export`, pass a new filename to `--out`. These commands refuse existing destinations and paths reserved for the current SQLite session. Omit `--out` to print to standard output.
+
 ## Use the Rust-backed skill in Codex
 
 To register the CLI and the separate `prompt-forge-rust` skill for your account, run the following from this checkout. The skill can find the executable in Cargo's user bin directory even when that directory is missing from PATH. The installer accepts `--root DIR` to choose a different skills directory.

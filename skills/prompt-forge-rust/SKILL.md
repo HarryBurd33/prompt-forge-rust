@@ -13,6 +13,6 @@ For an interview, use a private session file in the user's working area. Pick a 
 1. Run `prompt-forge --session PATH start IDEA`. Add `--draft` for an immediate standalone prompt. For a resumed session, use `status`, `request`, `show`, or `brief` to recover the current turn.
 2. Act as the model for the printed request using the current conversation. Preserve its request ID and allowed reply shape. Pipe the JSON reply to `prompt-forge --session PATH import -`. If validation fails, read the error, correct the pending reply and import it. Show the accepted, rendered answer to the user.
 3. Record each subsequent answer with `reply TEXT`, a decision with `decide keep|revise|test|drop REASON`, and a requested draft or finalization with `draft CORRECTION` or `finalize CORRECTION`. Process each new request as in step 2. Dropping an idea ends the interview.
-4. For a completed draft, `export` returns the standalone prompt. Use `--out FILE` when the user requests a file. Use `brief` for a copyable handoff. Carry out the underlying task only on the user's explicit execution request.
+4. For a completed draft, `export` returns the standalone prompt. Use `brief` for a copyable handoff. To save a request, brief, or prompt, pass a new filename to `--out FILE`. Carry out the underlying task only on the user's explicit execution request.
 
 The manual interview uses the current chat as its model. Use provider-backed `run` or `chat` only if the user selects that mode and endpoint.
